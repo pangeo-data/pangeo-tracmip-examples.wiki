@@ -2,7 +2,7 @@ There are a variety of different ways to access the TRACMIP data stored on the c
 
 - Through a Binder such as the one associated with this repository
 - Through a cloud-based JupyterHub such as Pangeo's [OceanHub](https://ocean.pangeo.io/hub/spawn)
-- Through any generic Jupyter environment
+- Through any JupyterHub or JupyterLab environment
 
 For users who want a quick look at the data and ways to use it, the Binder offers a pre-configured environment with static iPython notebook files that **cannot be edited**.
 For users looking to make their own scripts that can be edited and kept in their own home directories, the other two methods offer a more robust experience, although they require more time to configure the environment.
@@ -46,12 +46,26 @@ This will download qgrid and install an accompanying Jupyter widget; more inform
 If we are working with a different instance of JupyterHub, we will need to download all the required packages; this can be done using the [environment.yml](https://github.com/charlesbluca/pangeo-tracmip-examples/blob/master/binder/environment.yml) provided in the repository:
 
 ```
+wget https://github.com/charlesbluca/pangeo-tracmip-examples/blob/master/binder/environment.yml
 conda env create -f environment.yml
 ```
 
 Once this environment has been created, we can make a kernel out of it so that it is easily accessible in JupyterLab:
 
 ```
-conda activate tracmip
+source activate tracmip
 python -m ipykernel install --name tracmip --display-name TRACMIP
 ```
+
+Finally, we install the associated Jupyter extensions:
+
+```
+git clone --depth=1 https://github.com/qzchenwl/qgrid qgrid.git
+jupyter labextension install @jupyter-widgets/jupyterlab-manager \
+                             @pyviz/jupyterlab_pyviz \
+                             jupyter-leaflet \
+                             dask-labextension \
+                             qgrid.git/js/
+```
+
+Now, we can access our new TRACMIP environment by selecting "TRACMIP" from the kernel selection available in the upper right corner of any iPython notebook view.
