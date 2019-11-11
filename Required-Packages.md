@@ -29,10 +29,30 @@ client
 
 Additionally, by installing dask-labextension we have access to the Dask dashboard directly from our JupyterLab environment; just look out for the Dask logo in the left sidebar.
 
-TODO
-- add some pictures of the extensions sidebar and dashboard
-
 ## GCSFS
+GCSFS (for Google Cloud Storage FileSystem) adds a Python-based file interface to access Google Cloud storage.
+In particular, it gives us a means of browsing the bucket holding the TRACMIP data directly, and even allows us to open zarr groups by path.
+To initialize GCSFS in the bucket containing our data:
+
+```python
+import gcsfs
+
+fs = gcsfs.GCSFileSystem(project='pangeo-181919')
+```
+
+From here, we can use `fs` to perform the equivalents to a variety of basic terminal commands:
+
+```python
+fs.ls("gs://pangeo-data/tracmip/") # check the contents of the TRACMIP containing folder
+fs.glob("gs://pangeo-data/tracmip/*/*/CALTECH/*/*/") # search TRACMIP folder for all available Caltech data
+```
+
+Finally, we can use GCSFS' `get_mapper()` method in conjunction with xarray to open a zarr group using its absolute path in the Google Cloud filesystem:
+
+```python
+for path in fs.glob("")
+```
+
 ## Intake
 ## JupyterLab
 ## Kubernetes
