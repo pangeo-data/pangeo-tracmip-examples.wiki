@@ -28,6 +28,7 @@ client
 ```
 
 Additionally, by installing dask-labextension we have access to the Dask dashboard directly from our JupyterLab environment; just look out for the Dask logo in the left sidebar.
+Further documentation for Dask can be found [here](https://docs.dask.org/en/latest/).
 
 ## GCSFS
 GCSFS (for Google Cloud Storage FileSystem) adds a Python-based file interface to access Google Cloud storage.
@@ -58,10 +59,6 @@ for path in fs.glob("gs://pangeo-data/tracmip/*/*/CALTECH/hfls/*/"): # get all C
 ```
 
 ## Intake
-## JupyterLab
-## Kubernetes
-## Matplotlib
-## nc-time-axis
 ## qgrid
 ## xarray
 ## zarr
